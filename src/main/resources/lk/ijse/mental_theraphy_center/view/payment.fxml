@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="700.0" prefWidth="1178.0" style="-fx-background-color: linear-gradient(to bottom right, #e3f2fd, #f5f5f5);" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.mental_theraphy_center.controller.PaymentController">
+   <children>
+      <HBox alignment="CENTER_LEFT" layoutX="30.0" layoutY="20.0" spacing="15.0">
+         <children>
+            <Label style="-fx-font-size: 36;" text="💳" />
+            <Label text="Payment Management" textFill="#1976d2">
+               <font>
+                  <Font name="System Bold" size="28.0" />
+               </font>
+            </Label>
+         </children>
+      </HBox>
+      <Button fx:id="paymentReport" layoutX="1049.0" layoutY="34.0" onAction="#handlePaymentPrint" style="-fx-background-color: white; -fx-border-color: #1976d2; -fx-border-radius: 8;" text="View Report" textFill="#1976d2" />
+      <VBox layoutX="40.0" layoutY="90.0" prefWidth="330.0" spacing="15.0" style="-fx-background-color: rgba(255,255,255,0.9); -fx-background-radius: 15;                      -fx-padding: 25; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 15, 0, 0, 3);">
+         <children>
+            <Label text="Payment Information" textFill="#1976d2">
+               <font>
+                  <Font name="System Bold" size="16.0" />
+               </font>
+            </Label>
+            <VBox spacing="5.0">
+               <children>
+                  <Label text="Payment ID" textFill="#666">
+                     <font>
+                        <Font size="12.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="paymentId" editable="false" prefHeight="38.0" promptText="Auto Generated" style="-fx-background-color: #f5f5f5; -fx-border-color: #b0bec5;                                           -fx-border-radius: 8; -fx-background-radius: 8; -fx-border-width: 1.5;" />
+               </children>
+            </VBox>
+            <VBox spacing="5.0">
+               <children>
+                  <Label text="Select Patient" textFill="#666">
+                     <font>
+                        <Font size="12.0" />
+                     </font>
+                  </Label>
+                  <ComboBox fx:id="patientCombo" onAction="#handlePatientSelect" prefHeight="38.0" prefWidth="280.0" promptText="Select Patient" style="-fx-background-color: white; -fx-border-color: #42a5f5;                                          -fx-border-radius: 8; -fx-background-radius: 8; -fx-border-width: 1.5;" />
+               </children>
+            </VBox>
+            <VBox spacing="5.0">
+               <children>
+                  <Label text="Therapy Program" textFill="#666">
+                     <font>
+                        <Font size="12.0" />
+                     </font>
+                  </Label>
+                  <ComboBox fx:id="programCombo" onAction="#handleProgramSelect" prefHeight="38.0" prefWidth="280.0" promptText="Select Program" style="-fx-background-color: white; -fx-border-color: #42a5f5;                                          -fx-border-radius: 8; -fx-background-radius: 8; -fx-border-width: 1.5;" />
+               </children>
+            </VBox>
+            <VBox spacing="5.0">
+               <children>
+                  <Label text="Amount (LKR)" textFill="#666">
+                     <font>
+                        <Font size="12.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="amountField" prefHeight="38.0" promptText="Auto filled from program" style="-fx-background-color: white; -fx-border-color: #42a5f5;                                           -fx-border-radius: 8; -fx-background-radius: 8; -fx-border-width: 1.5;" />
+               </children>
+            </VBox>
+            <VBox spacing="5.0">
+               <children>
+                  <Label text="Payment Method" textFill="#666">
+                     <font>
+                        <Font size="12.0" />
+                     </font>
+                  </Label>
+                  <ComboBox fx:id="paymentMethod" prefHeight="38.0" prefWidth="280.0" promptText="Select Method" style="-fx-background-color: white; -fx-border-color: #42a5f5;                                          -fx-border-radius: 8; -fx-background-radius: 8; -fx-border-width: 1.5;" />
+               </children>
+            </VBox>
+            <VBox spacing="5.0">
+               <children>
+                  <Label text="Payment Status" textFill="#666">
+                     <font>
+                        <Font size="12.0" />
+                     </font>
+                  </Label>
+                  <ComboBox fx:id="paymentStatus" prefHeight="38.0" prefWidth="280.0" promptText="Select Status" style="-fx-background-color: white; -fx-border-color: #42a5f5;                                          -fx-border-radius: 8; -fx-background-radius: 8; -fx-border-width: 1.5;" />
+               </children>
+            </VBox>
+            <HBox alignment="CENTER" spacing="10.0" style="-fx-padding: 10 0 0 0;">
+               <children>
+                  <Button fx:id="savePayment" onAction="#handleSavePayment" prefHeight="42.0" prefWidth="85.0" style="-fx-background-color: linear-gradient(to bottom, #66bb6a, #4caf50);                                        -fx-text-fill: white; -fx-background-radius: 10;                                        -fx-cursor: hand; -fx-font-weight: bold;" text="Pay Now">
+                     <effect>
+                        <DropShadow color="rgba(76,175,80,0.4)" />
+                     </effect>
+                  </Button>
+                  <Button fx:id="updatePayment" onAction="#handleUpdatePayment" prefHeight="42.0" prefWidth="75.0" style="-fx-background-color: linear-gradient(to bottom, #42a5f5, #2196f3);                                        -fx-text-fill: white; -fx-background-radius: 10;                                        -fx-cursor: hand; -fx-font-weight: bold;" text="Update">
+                     <effect>
+                        <DropShadow color="rgba(33,150,243,0.4)" />
+                     </effect>
+                  </Button>
+                  <Button fx:id="deletePayment" onAction="#handleDeletePayment" prefHeight="42.0" prefWidth="75.0" style="-fx-background-color: linear-gradient(to bottom, #ef5350, #f44336);                                        -fx-text-fill: white; -fx-background-radius: 10;                                        -fx-cursor: hand; -fx-font-weight: bold;" text="Delete">
+                     <effect>
+                        <DropShadow color="rgba(244,67,54,0.4)" />
+                     </effect>
+                  </Button>
+               </children>
+            </HBox>
+            <Button fx:id="resetPayment" maxWidth="Infinity" onAction="#handlePaymentReset" prefHeight="38.0" style="-fx-background-color: #9e9e9e; -fx-text-fill: white;                                -fx-background-radius: 10; -fx-cursor: hand;" text="Reset Form" />
+            <Button fx:id="printInvoice" maxWidth="Infinity" onAction="#handlePrintInvoice" prefHeight="42.0" style="-fx-background-color: linear-gradient(to bottom, #ff7043, #f4511e);                                -fx-text-fill: white; -fx-background-radius: 10;                                -fx-cursor: hand; -fx-font-weight: bold;" text="🧾  Print Invoice">
+               <effect>
+                  <DropShadow color="rgba(244,81,30,0.4)" />
+               </effect>
+            </Button>
+         </children>
+      </VBox>
+      <VBox layoutX="395.0" layoutY="90.0" prefHeight="580.0" prefWidth="771.0" spacing="15.0" style="-fx-background-color: rgba(255,255,255,0.9); -fx-background-radius: 15;                      -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 15, 0, 0, 3);">
+         <children>
+            <HBox spacing="15.0">
+               <children>
+                  <VBox prefHeight="80.0" spacing="5.0" style="-fx-background-color: #e8f5e9; -fx-background-radius: 12; -fx-padding: 15;" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label style="-fx-font-size: 11; -fx-text-fill: #555;" text="Total Collected" />
+                        <Label fx:id="totalCollected" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #2e7d32;" text="LKR 0.00" />
+                     </children>
+                  </VBox>
+                  <VBox prefHeight="80.0" spacing="5.0" style="-fx-background-color: #fff3e0; -fx-background-radius: 12; -fx-padding: 15;" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label style="-fx-font-size: 11; -fx-text-fill: #555;" text="Pending Payments" />
+                        <Label fx:id="pendingPayments" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #e65100;" text="LKR 0.00" />
+                     </children>
+                  </VBox>
+                  <VBox prefHeight="80.0" spacing="5.0" style="-fx-background-color: #e3f2fd; -fx-background-radius: 12; -fx-padding: 15;" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label style="-fx-font-size: 11; -fx-text-fill: #555;" text="Total Transactions" />
+                        <Label fx:id="totalTransactions" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #1565c0;" text="0" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+            <Label text="Payment Records" textFill="#1976d2">
+               <font>
+                  <Font name="System Bold" size="16.0" />
+               </font>
+            </Label>
+            <TextField fx:id="searchPayment" onKeyReleased="#handleSearchPayment" prefHeight="36.0" prefWidth="400.0" promptText="🔍  Search by patient name or payment ID..." style="-fx-background-color: white; -fx-border-color: #42a5f5;                                   -fx-border-radius: 8; -fx-background-radius: 8; -fx-border-width: 1.5;" />
+            <TableView fx:id="tablePayment" onMouseClicked="#handleTableSelect" prefHeight="380.0" prefWidth="730.0" style="-fx-background-color: transparent; -fx-background-radius: 10;">
+               <columns>
+                  <TableColumn fx:id="colPayId" prefWidth="90.0" style="-fx-background-color: #e3f2fd;" text="Pay ID" />
+                  <TableColumn fx:id="colPayPatient" prefWidth="150.0" text="Patient" />
+                  <TableColumn fx:id="colPayProgram" prefWidth="180.0" text="Program" />
+                  <TableColumn fx:id="colPayAmount" prefWidth="120.0" text="Amount (LKR)" />
+                  <TableColumn fx:id="colPayMethod" prefWidth="100.0" text="Method" />
+                  <TableColumn fx:id="colPayStatus" prefWidth="90.0" text="Status" />
+               </columns>
+            </TableView>
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>
